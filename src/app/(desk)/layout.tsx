@@ -4,6 +4,7 @@ import { one } from "@/lib/db";
 import { getTenantConfig } from "@/lib/packs";
 import Sidebar from "@/components/sidebar";
 import Topbar from "@/components/topbar";
+import SectionTabs from "@/components/section-tabs";
 
 export default async function DeskLayout({ children }: { children: React.ReactNode }) {
   const session = await getSession();
@@ -53,6 +54,12 @@ export default async function DeskLayout({ children }: { children: React.ReactNo
             replyLimit: tenant?.monthly_reply_limit ? Number(tenant.monthly_reply_limit) : null,
             safetyWarning: Boolean(tenant?.safety_warning),
           }}
+        />
+        <SectionTabs
+          role={session.role}
+          superAdmin={session.superAdmin}
+          modules={config.modules}
+          labels={config.labels}
         />
         <div className="flex-1 min-w-0 min-h-0 overflow-y-auto flex flex-col">{children}</div>
       </main>

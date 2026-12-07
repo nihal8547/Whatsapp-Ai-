@@ -29,6 +29,7 @@ export default async function SettingsPage() {
     <SettingsEditor
       tenantId={tenantId}
       isOwner={session.role === "owner" || session.superAdmin}
+      isAgency={session.superAdmin}
       currentPack={config.pack}
       activeModules={config.modules}
       labels={config.labels}

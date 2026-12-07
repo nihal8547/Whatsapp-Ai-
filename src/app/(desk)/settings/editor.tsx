@@ -29,6 +29,7 @@ const ALL_MODULES = [
 
 export default function SettingsEditor({
   isOwner,
+  isAgency = false,
   currentPack,
   activeModules,
   labels,
@@ -38,6 +39,7 @@ export default function SettingsEditor({
 }: {
   tenantId: number;
   isOwner: boolean;
+  isAgency?: boolean;
   currentPack: { code: string; name: string; modules: string[]; labels: Record<string, string> };
   activeModules: string[];
   labels: Record<string, string>;
@@ -184,11 +186,13 @@ export default function SettingsEditor({
       <Toast message={message} />
 
       <PageHead
-        title="Workspace Settings"
-        lead="Customize your business classification, active modules, and AI assistant settings."
+        title="Settings"
+        lead="Control when automatic messages go out to your customers."
       />
 
-      {/* Business Type Card */}
+      {/* Business Type Card (agency only) */}
+      {isAgency && (
+      <>
       <Panel className="space-y-5">
         <div>
           <div className="flex items-center justify-between gap-3 flex-wrap">
@@ -233,6 +237,9 @@ export default function SettingsEditor({
           </p>
         )}
       </Panel>
+
+      </>
+      )}
 
       {/* Broadcast Campaign Settings (Owner) */}
       <Panel className="space-y-5">
@@ -334,7 +341,9 @@ export default function SettingsEditor({
         )}
       </Panel>
 
-      {/* Modules Configuration */}
+      {/* Modules Configuration (agency only) */}
+      {isAgency && (
+      <>
       <Panel className="space-y-5">
         <div className="flex items-center justify-between gap-4 flex-wrap">
           <div>
@@ -401,6 +410,9 @@ export default function SettingsEditor({
           })}
         </div>
       </Panel>
+
+      </>
+      )}
 
       {/* Confirmation Modal */}
       {showConfirmModal && (

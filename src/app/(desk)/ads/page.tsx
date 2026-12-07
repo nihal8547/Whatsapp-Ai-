@@ -10,6 +10,8 @@ export default async function AdsPage() {
   if (!session) redirect("/login");
   if (!session.tenantId && session.superAdmin) redirect("/admin");
   if (!session.tenantId) redirect("/login");
+  // Agency-only page: clients never see it (platform admin can open it while impersonating).
+  if (!session.superAdmin) redirect("/desk");
 
   const tenantId = session.tenantId;
 
