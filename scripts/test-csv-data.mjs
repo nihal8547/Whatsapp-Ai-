@@ -98,7 +98,7 @@ async function run() {
   // -----------------------------------------------------------------
   console.log("\n--- Phase 2: Database & Multi-Tenancy Tests ---");
 
-  const DATABASE_URL = process.env.DATABASE_URL || "postgresql://wa_saas_user:f9abd85ead55ece664035169f24e4b343f9be8c222e8c167@localhost:54399/wa_saas";
+  const DATABASE_URL = (process.env.DATABASE_URL ?? (()=>{ console.error("DATABASE_URL is required (set it in your environment)."); process.exit(1); })());
   const pool = new Pool({ connectionString: DATABASE_URL, connectionTimeoutMillis: 2000 });
 
   let dbConnected = false;

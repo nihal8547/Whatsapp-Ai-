@@ -1,7 +1,7 @@
 import { Pool } from "pg";
 import { SignJWT } from "jose";
 
-const DATABASE_URL = process.env.DATABASE_URL || "postgresql://localhost:5432/wa_saas";
+const DATABASE_URL = (process.env.DATABASE_URL ?? (()=>{ console.error("DATABASE_URL is required (set it in your environment)."); process.exit(1); })());
 const SESSION_SECRET = process.env.SESSION_SECRET || "default_test_secret_32_characters_long_min";
 const BASE_URL = process.env.TEST_BASE_URL || "http://localhost:3000";
 

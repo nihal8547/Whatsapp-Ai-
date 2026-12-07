@@ -16,8 +16,7 @@ if (!tenantId || !packCode) {
 }
 
 const dbUrl =
-  process.env.DATABASE_URL ||
-  "postgresql://wa_saas_user:f9abd85ead55ece664035169f24e4b343f9be8c222e8c167@127.0.0.1:5432/wa_saas";
+  (process.env.DATABASE_URL ?? (()=>{ console.error("DATABASE_URL is required (set it in your environment)."); process.exit(1); })());
 
 const pool = new pg.Pool({
   connectionString: dbUrl,

@@ -10,19 +10,23 @@ Built with Next.js 15 (App Router, React 19), PostgreSQL and Docker.
 
 ## What it does
 
-| Page | For |
-|---|---|
-| **Today** | What happened today, who is waiting for a person, next appointments |
-| **Chats** | Live inbox. Read every conversation, take over from the assistant, reply |
-| **Appointments** | Everything the assistant booked, plus manual entries. Cancel or complete |
-| **Contacts** | Everyone who has messaged, with what the assistant remembers about them |
-| **Services & hours** | What can be booked and when. The assistant only offers these |
-| **Assistant** | Persona, facts it may state, reminder wording, pause switch |
-| **WhatsApp number** | QR linking, connection status, disconnect |
-| **Team** | Staff and admin logins for the workspace |
-| **All workspaces** | Platform admin only: every tenant, usage, plan and status |
+The client menu is deliberately short. Related pages are tabs under one menu item.
 
----
+| Menu item | Tabs / what is inside | Shown when |
+|---|---|---|
+| **Today** | What happened today, who is waiting for a person | always |
+| **Chats** | Live inbox, take over from the assistant | always |
+| **Orders** | Orders, order settings, delivery zones | orders module |
+| **Bookings** | Appointments, Services & hours | appointments module |
+| **Enquiries** | Leads and quotes | leads module |
+| **Products** | Catalog and categories | catalog module |
+| **Customers** | Contacts (+ CSV import), Follow-ups, Send to customers (broadcasts), Reports | always |
+| **AI Training** | Business info, FAQs, Photos & files, Upload data | always (FAQs/Photos by module) |
+| **Settings** | General (sending limits), WhatsApp number, Team, Advanced (API keys, webhooks) | always |
+
+Agency-only (platform admin, also while impersonating a client; clients are redirected):
+**Ad playbooks**, **Safety**, business type / module switcher, and the `/admin` area
+(workspaces, plans, packs, platform safety, platform settings, broadcasts overview).
 
 ## How it fits together
 
