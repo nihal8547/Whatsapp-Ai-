@@ -56,6 +56,12 @@ export const NAV_ITEMS: NavItem[] = [
     icon: ["M22 3H2l8 9.46V19l4 2v-8.54z"],
   },
   {
+    href: "/outreach",
+    defaultLabel: "Outreach",
+    module: "outreach",
+    icon: ["M22 2L11 13", "M22 2l-7 20-4-9-9-4z"],
+  },
+  {
     href: "/catalog",
     defaultLabel: "Products",
     labelKey: "catalog",

@@ -21,6 +21,7 @@ const ALL_MODULES = [
   { code: "ads", name: "Ad Playbooks", desc: "Automate custom responses and media for ad campaign leads.", built: true },
   { code: "faq", name: "FAQ Knowledge Base", desc: "Answer recurring questions automatically from verified answers.", built: true },
   { code: "media", name: "Media Library", desc: "Share brochures, pricing PDFs, and photos with customers.", built: true },
+  { code: "outreach", name: "Outreach (Lead Finder)", desc: "Message businesses you choose and turn replies into sales.", built: true },
   { code: "stays", name: "Stays & Hospitality", desc: "Hotel room check-in and reservation management.", built: false },
   { code: "resources", name: "Staff / Tables / Rooms", desc: "Assign stylists, tables, or doctors to bookings.", built: false },
   { code: "quotes", name: "Custom Quotes", desc: "Prepare bespoke price estimates for complex requests.", built: false },
