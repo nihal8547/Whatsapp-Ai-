@@ -14,10 +14,15 @@ export async function GET(req: Request) {
            MAX(c.source_id)                            AS source_id,
            MAX(c.ad_title)                             AS ad_title,
            MAX(c.ad_body)                              AS ad_body,
+           MAX(ma.ad_name)                             AS meta_ad_name,
+           MAX(ma.campaign_name)                       AS meta_campaign,
+           MAX(ma.headline)                            AS meta_headline,
+           MAX(ma.status)                              AS meta_status,
            COUNT(*)::int                               AS clicks,
            COUNT(DISTINCT c.phone)::int                AS people,
            to_char(MAX(c.created_at), 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS last_seen
          FROM wa_ad_clicks c
+         LEFT JOIN wa_meta_ads ma ON ma.tenant_id = c.tenant_id AND ma.ad_id = c.source_id AND ma.fetch_error IS NULL
         WHERE c.tenant_id = $1
         GROUP BY COALESCE(c.source_id, c.ad_title)
        )
@@ -38,7 +43,7 @@ export async function GET(req: Request) {
             AND pb.active = true
             AND (
               (pb.match_type = 'source_id'       AND g.source_id IS NOT NULL AND pb.match_value = g.source_id)
-              OR (pb.match_type = 'title_contains' AND g.ad_title ILIKE '%' || pb.match_value || '%')
+              OR (pb.match_type = 'title_contains' AND (g.ad_title ILIKE '%' || pb.match_value || '%' OR g.meta_ad_name ILIKE '%' || pb.match_value || '%' OR g.meta_campaign ILIKE '%' || pb.match_value || '%'))
               OR pb.match_type = 'any'
             )
           ORDER BY

@@ -10,6 +10,10 @@ type AdRow = {
   source_id: string | null;
   ad_title: string | null;
   ad_body: string | null;
+  meta_ad_name?: string | null;
+  meta_campaign?: string | null;
+  meta_headline?: string | null;
+  meta_status?: string | null;
   clicks: number;
   people: number;
   last_seen: string;
@@ -252,7 +256,13 @@ export default function AdsClient({
                 {ads.map((ad) => (
                   <tr key={ad.group_key} className="hover:bg-canvas/50 transition-colors">
                     <td className="px-4 py-3 max-w-xs">
-                      <p className="font-medium truncate">{ad.ad_title ?? ad.group_key}</p>
+                      <p className="font-medium truncate">{ad.meta_ad_name ?? ad.ad_title ?? ad.group_key}</p>
+                      {ad.meta_campaign && (
+                        <p className="text-xs text-pine-deep truncate mt-0.5">
+                          Campaign: {ad.meta_campaign}
+                          {ad.meta_status ? ` · ${ad.meta_status.toLowerCase()}` : ""}
+                        </p>
+                      )}
                       {ad.ad_body && (
                         <p className="text-xs text-ink-soft truncate mt-0.5">{ad.ad_body}</p>
                       )}
@@ -281,7 +291,7 @@ export default function AdsClient({
                             openNew({
                               match_type: ad.source_id ? "source_id" : "title_contains",
                               match_value: ad.source_id ?? ad.ad_title ?? "",
-                              name: ad.ad_title ?? ad.group_key,
+                              name: ad.meta_ad_name ?? ad.ad_title ?? ad.group_key,
                             })
                           }
                         >
